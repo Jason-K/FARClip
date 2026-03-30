@@ -193,7 +193,7 @@ class AppState: Sendable {
           Settings.Pane(
             identifier: Settings.PaneIdentifier.actions,
             title: NSLocalizedString("Title", tableName: "ActionsSettings", comment: ""),
-            toolbarIcon: NSImage.bolt!
+            toolbarIcon: NSImage(systemSymbolName: "bolt", accessibilityDescription: "Actions")!
           ) {
             ActionsSettingsPane()
           },

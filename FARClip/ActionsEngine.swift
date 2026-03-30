@@ -93,7 +93,7 @@ class ActionsEngine {
       // Parse interpreter into command + arguments
       let parts = interpreter.split(separator: " ").map(String.init)
       process.executableURL = URL(fileURLWithPath: parts[0])
-      process.arguments = parts.dropFirst().map(String.init) + [path]
+      process.arguments = Array(parts.dropFirst()) + [path]
     } else {
       process.executableURL = URL(fileURLWithPath: path)
     }
