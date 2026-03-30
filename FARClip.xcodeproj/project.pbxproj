@@ -15,6 +15,11 @@
 		2FA81FE02E43D9B700C12F92 /* Dictionary+RemoveItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FA81FDF2E43D9A600C12F92 /* Dictionary+RemoveItem.swift */; };
 		2FB5BCA02CD8F73F008B33F4 /* ApplicationImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FB5BC9F2CD8F73C008B33F4 /* ApplicationImage.swift */; };
 		4762D6972467226100B3A2BA /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 4762D6992467226100B3A2BA /* Localizable.strings */; };
+		AA0000022C20000100B58513 /* ClipboardAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000012C20000100B58513 /* ClipboardAction.swift */; };
+		AA0000042C20000100B58513 /* ActionsSettingsPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000032C20000100B58513 /* ActionsSettingsPane.swift */; };
+		AA0000062C20000100B58513 /* ActionEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000052C20000100B58513 /* ActionEditorView.swift */; };
+		AA0000082C20000100B58513 /* ActionsSettings.strings in Resources */ = {isa = PBXBuildFile; fileRef = AA00000A2C20000100B58513 /* ActionsSettings.strings */; };
+		AA0000B12C20000100B58513 /* ActionsEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000B02C20000100B58513 /* ActionsEngine.swift */; };
 		DA009931256411F90030E697 /* appcast.xml in Resources */ = {isa = PBXBuildFile; fileRef = DA00992C256411F90030E697 /* appcast.xml */; };
 		DA009932256411F90030E697 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = DA00992D256411F90030E697 /* README.md */; };
 		DA009934256411F90030E697 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = DA00992F256411F90030E697 /* LICENSE */; };
@@ -125,11 +130,6 @@
 		DAFE2DDA268A521B00990986 /* String+Shortened.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAFE2DD9268A521A00990986 /* String+Shortened.swift */; };
 		DAFE2DE9268A9B1B00990986 /* HistoryItemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAFE2DE8268A9B1B00990986 /* HistoryItemTests.swift */; };
 		DAFEF0B8249D7DEE006029E8 /* KeyboardShortcuts.Name+Shortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAFEF0B7249D7DEE006029E8 /* KeyboardShortcuts.Name+Shortcuts.swift */; };
-		AA0000022C20000100B58513 /* ClipboardAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000012C20000100B58513 /* ClipboardAction.swift */; };
-		AA0000042C20000100B58513 /* ActionsSettingsPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000032C20000100B58513 /* ActionsSettingsPane.swift */; };
-		AA0000062C20000100B58513 /* ActionEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000052C20000100B58513 /* ActionEditorView.swift */; };
-		AA0000B12C20000100B58513 /* ActionsEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000B02C20000100B58513 /* ActionsEngine.swift */; };
-		AA0000082C20000100B58513 /* ActionsSettings.strings in Resources */ = {isa = PBXBuildFile; fileRef = AA00000A2C20000100B58513 /* ActionsSettings.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -184,6 +184,11 @@
 		5212BB6C2E59AA5200E74A24 /* ckb */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ckb; path = ckb.lproj/PreviewItemView.strings; sourceTree = "<group>"; };
 		5212BB6D2E59AA5200E74A24 /* ckb */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ckb; path = ckb.lproj/Localizable.strings; sourceTree = "<group>"; };
 		7CEEFDF124F41F8500ECAD2A /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		AA0000012C20000100B58513 /* ClipboardAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardAction.swift; sourceTree = "<group>"; };
+		AA0000032C20000100B58513 /* ActionsSettingsPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionsSettingsPane.swift; sourceTree = "<group>"; };
+		AA0000052C20000100B58513 /* ActionEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionEditorView.swift; sourceTree = "<group>"; };
+		AA0000072C20000100B58513 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/ActionsSettings.strings; sourceTree = "<group>"; };
+		AA0000B02C20000100B58513 /* ActionsEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionsEngine.swift; sourceTree = "<group>"; };
 		ABC72863283A9053001EE086 /* th */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = th; path = th.lproj/Localizable.strings; sourceTree = "<group>"; };
 		DA00992C256411F90030E697 /* appcast.xml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = appcast.xml; sourceTree = "<group>"; };
 		DA00992D256411F90030E697 /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
@@ -520,11 +525,6 @@
 		DAFE2DD9268A521A00990986 /* String+Shortened.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Shortened.swift"; sourceTree = "<group>"; };
 		DAFE2DE8268A9B1B00990986 /* HistoryItemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryItemTests.swift; sourceTree = "<group>"; };
 		DAFEF0B7249D7DEE006029E8 /* KeyboardShortcuts.Name+Shortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "KeyboardShortcuts.Name+Shortcuts.swift"; sourceTree = "<group>"; };
-		AA0000012C20000100B58513 /* ClipboardAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardAction.swift; sourceTree = "<group>"; };
-		AA0000032C20000100B58513 /* ActionsSettingsPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionsSettingsPane.swift; sourceTree = "<group>"; };
-		AA0000052C20000100B58513 /* ActionEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionEditorView.swift; sourceTree = "<group>"; };
-		AA0000B02C20000100B58513 /* ActionsEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionsEngine.swift; sourceTree = "<group>"; };
-		AA0000072C20000100B58513 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/ActionsSettings.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -590,6 +590,14 @@
 			path = Extensions;
 			sourceTree = "<group>";
 		};
+		AA0000092C20000100B58513 /* ActionsSettingsPane */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000052C20000100B58513 /* ActionEditorView.swift */,
+			);
+			path = ActionsSettingsPane;
+			sourceTree = "<group>";
+		};
 		C2D16D1C2EE365D52E1EE446 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -614,14 +622,6 @@
 				DA0EE7B8204657830025FC60 /* FARClipUITests.swift */,
 			);
 			path = FARClipUITests;
-			sourceTree = "<group>";
-		};
-		AA0000092C20000100B58513 /* ActionsSettingsPane */ = {
-			isa = PBXGroup;
-			children = (
-				AA0000052C20000100B58513 /* ActionEditorView.swift */,
-			);
-			path = ActionsSettingsPane;
 			sourceTree = "<group>";
 		};
 		DA181178247D150B00066D55 /* Settings */ = {
@@ -884,7 +884,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastSwiftUpdateCheck = 0920;
-				LastUpgradeCheck = 1520;
+				LastUpgradeCheck = 2640;
 				ORGANIZATIONNAME = p0deje;
 				TargetAttributes = {
 					DA0EE7B5204657830025FC60 = {
@@ -1180,6 +1180,14 @@
 			name = Localizable.strings;
 			sourceTree = "<group>";
 		};
+		AA00000A2C20000100B58513 /* ActionsSettings.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				AA0000072C20000100B58513 /* en */,
+			);
+			name = ActionsSettings.strings;
+			sourceTree = "<group>";
+		};
 		DA5E627E2C39E53F00F4C710 /* PreviewItemView.strings */ = {
 			isa = PBXVariantGroup;
 			children = (
@@ -1446,14 +1454,6 @@
 			name = GeneralSettings.strings;
 			sourceTree = "<group>";
 		};
-		AA00000A2C20000100B58513 /* ActionsSettings.strings */ = {
-			isa = PBXVariantGroup;
-			children = (
-				AA0000072C20000100B58513 /* en */,
-			);
-			name = ActionsSettings.strings;
-			sourceTree = "<group>";
-		};
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
@@ -1616,6 +1616,7 @@
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
@@ -1672,6 +1673,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
@@ -1686,25 +1688,26 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = FARClip/FARClip.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = 79Q5RV23F9;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)",
 				);
 				INFOPLIST_FILE = FARClip/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FARClip;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.6.1;
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jason.FARClip;
 				PRODUCT_NAME = FARClip;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1721,25 +1724,26 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = FARClip/FARClip.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = 79Q5RV23F9;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)",
 				);
 				INFOPLIST_FILE = FARClip/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FARClip;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.6.1;
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jason.FARClip;
 				PRODUCT_NAME = FARClip;
 				PROVISIONING_PROFILE_SPECIFIER = "";
