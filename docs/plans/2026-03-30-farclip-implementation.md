@@ -18,13 +18,13 @@
 | 2 | Rename source directory and Xcode project | Done | `1d91822` |
 | 3 | Update bundle identifiers and app names | Done | `526e370` |
 | 4 | Rename internal Maccy references | Done | `2a41678` |
-| 5 | Remove Sparkle dependency | Pending | — |
-| 6 | Add ClipboardAction data model and Defaults key | Pending | — |
-| 7 | Create ActionsSettingsPane views | Pending | — |
+| 5 | Remove Sparkle dependency | Done | `53ad38e` |
+| 6 | Add ClipboardAction data model and Defaults key | Done | `c88da8c` |
+| 7 | Create ActionsSettingsPane views | Done | `3148bd4` |
 | 8 | Implement Actions execution engine | Pending | — |
 | 9 | Add new files to Xcode project and verify build | Pending | — |
 
-**Next batch:** Tasks 5–7 (Sparkle removal, data model, settings pane UI).
+**Next batch:** Tasks 8–9 (Actions engine, build verification).
 
 ---
 
