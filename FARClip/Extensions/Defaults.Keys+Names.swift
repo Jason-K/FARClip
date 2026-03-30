@@ -200,4 +200,5 @@ extension Defaults.Keys {
   static let windowPosition = Key<NSPoint>("windowPosition", default: NSPoint(x: 0.5, y: 0.8))
   static let queueWindowPosition = Key<NSPoint>("queueWindowPosition", default: NSPoint(x: 0.5, y: 0.5))
   static let showApplicationIcons = Key<Bool>("showApplicationIcons", default: false)
+  static let clipboardActions = Key<[ClipboardAction]>("clipboardActions", default: [])
 }
