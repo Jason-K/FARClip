@@ -209,6 +209,34 @@ class Clipboard {
       }
     })
 
+    // --- Actions Engine: evaluate PCRE actions ---
+    let textContent = contents.first(where: { NSPasteboard.PasteboardType($0.type) == .string })
+    if let textData = textContent?.value,
+       let text = String(data: textData, encoding: .utf8),
+       !text.isEmpty {
+      // Extract rich text for matching if available
+      var richText: String? = nil
+      if let htmlData = contents.first(where: { NSPasteboard.PasteboardType($0.type) == .html })?.value,
+         let attrStr = NSAttributedString(html: htmlData, documentAttributes: nil),
+         !attrStr.string.isEmpty {
+        richText = attrStr.string
+      } else if let rtfData = contents.first(where: { NSPasteboard.PasteboardType($0.type) == .rtf })?.value,
+                let attrStr = NSAttributedString(rtf: rtfData, documentAttributes: nil),
+                !attrStr.string.isEmpty {
+        richText = attrStr.string
+      }
+
+      if let transformed = ActionsEngine.shared.evaluate(text: text, richText: richText) {
+        // Action matched — replace clipboard content silently
+        pasteboard.clearContents()
+        pasteboard.setString(transformed, forType: .string)
+        pasteboard.setString("", forType: .fromFARClip)
+        changeCount = pasteboard.changeCount
+        return // Don't add to history
+      }
+    }
+    // --- End Actions Engine ---
+
     guard !contents.isEmpty else {
       return
     }

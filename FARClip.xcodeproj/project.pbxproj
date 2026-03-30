@@ -128,6 +128,7 @@
 		AA0000022C20000100B58513 /* ClipboardAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000012C20000100B58513 /* ClipboardAction.swift */; };
 		AA0000042C20000100B58513 /* ActionsSettingsPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000032C20000100B58513 /* ActionsSettingsPane.swift */; };
 		AA0000062C20000100B58513 /* ActionEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000052C20000100B58513 /* ActionEditorView.swift */; };
+		AA0000082C20000100B58513 /* ActionsEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000072C20000100B58513 /* ActionsEngine.swift */; };
 		AA0000082C20000100B58513 /* ActionsSettings.strings in Resources */ = {isa = PBXBuildFile; fileRef = AA00000A2C20000100B58513 /* ActionsSettings.strings */; };
 /* End PBXBuildFile section */
 
@@ -522,6 +523,7 @@
 		AA0000012C20000100B58513 /* ClipboardAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardAction.swift; sourceTree = "<group>"; };
 		AA0000032C20000100B58513 /* ActionsSettingsPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionsSettingsPane.swift; sourceTree = "<group>"; };
 		AA0000052C20000100B58513 /* ActionEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionEditorView.swift; sourceTree = "<group>"; };
+		AA0000072C20000100B58513 /* ActionsEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionsEngine.swift; sourceTree = "<group>"; };
 		AA0000072C20000100B58513 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/ActionsSettings.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -781,6 +783,7 @@
 				2FB5BC9F2CD8F73C008B33F4 /* ApplicationImage.swift */,
 				DA555F072CF0F98F009608BD /* ApplicationImageCache.swift */,
 				DA0EF1871E444B2A00E58577 /* Clipboard.swift */,
+				AA0000072C20000100B58513 /* ActionsEngine.swift */,
 				DAE284FF232257D20080E394 /* ColorImage.swift */,
 				DAA54BF92C3C951900B7FDD8 /* FloatingPanel.swift */,
 				DA689FC92C1D18890009B887 /* HighlightMatch.swift */,
@@ -1119,6 +1122,7 @@
 				AA0000022C20000100B58513 /* ClipboardAction.swift in Sources */,
 				AA0000042C20000100B58513 /* ActionsSettingsPane.swift in Sources */,
 				AA0000062C20000100B58513 /* ActionEditorView.swift in Sources */,
+				AA0000082C20000100B58513 /* ActionsEngine.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
