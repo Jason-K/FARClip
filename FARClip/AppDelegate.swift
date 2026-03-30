@@ -191,7 +191,7 @@ class QueueClipboardManager {
           let isCommand = flags.contains(.maskCommand)
 
           if isC && isCommand {
-            // If Maccy is active, pass focus to the background app and re-trigger copy
+            // If FARClip is active, pass focus to the background app and re-trigger copy
             if NSApp.isActive {
               NSApp.deactivate()
               DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
@@ -213,7 +213,7 @@ class QueueClipboardManager {
               return Unmanaged.passRetained(event)
             }
             
-            // If Maccy is active, deactivate first so we paste into the target app
+            // If FARClip is active, deactivate first so we paste into the target app
             if NSApp.isActive {
                NSApp.deactivate()
             }
@@ -231,7 +231,7 @@ class QueueClipboardManager {
                   // Small delay to ensure the main item is pasted first
                   DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
                     QueueClipboardManager.shared.isInternalPaste = true
-                    Clipboard.shared.copy(separatorValue, fromMaccy: true)
+                    Clipboard.shared.copy(separatorValue, fromFARClip: true)
                     Clipboard.shared.paste()
                   }
                 }
@@ -306,8 +306,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     Clipboard.shared.onNewCopy { item in
       if QueueClipboard.shared.isModeActive {
-        // Ignore items already in Maccy or those we just put for pasting
-        if !item.fromMaccy {
+        // Ignore items already in FARClip or those we just put for pasting
+        if !item.fromFARClip {
           QueueClipboard.shared.addFromClipboard(item)
         }
       } else {
@@ -371,7 +371,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     panel = FloatingPanel(
       contentRect: NSRect(origin: .zero, size: Defaults[.windowSize]),
-      identifier: Bundle.main.bundleIdentifier ?? "org.p0deje.Maccy",
+      identifier: Bundle.main.bundleIdentifier ?? "com.jason.FARClip",
       statusBarButton: statusItem.button,
       onClose: { AppState.shared.popup.reset() },
       onEndLiveResize: {
@@ -386,7 +386,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     queuePanel = FloatingPanel(
       contentRect: NSRect(origin: .zero, size: Defaults[.queueWindowSize]),
-      identifier: (Bundle.main.bundleIdentifier ?? "org.p0deje.Maccy") + ".queue",
+      identifier: (Bundle.main.bundleIdentifier ?? "com.jason.FARClip") + ".queue",
       sizePersistenceKey: .queueWindowSize,
       positionPersistenceKey: .queueWindowPosition,
       onClose: {
@@ -419,7 +419,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
        let itemsText = itemsToPaste.compactMap { $0.item.previewableText }.joined(separator: separator) + separator
        
        QueueClipboardManager.shared.isInternalPaste = true
-       Clipboard.shared.copy(itemsText, fromMaccy: true)
+       Clipboard.shared.copy(itemsText, fromFARClip: true)
        Clipboard.shared.paste()
     }
 
@@ -512,7 +512,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
       Defaults[.migrations]["2026-02-23-queue-separator-presets"] = true
     }
 
-    // The following defaults are not used in Maccy 2.x
+    // The following defaults are not used in FARClip 2.x
     // and should be removed in 3.x.
     // - LaunchAtLogin__hasMigrated
     // - avoidTakingFocus

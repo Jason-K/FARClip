@@ -55,7 +55,7 @@ class HistoryItem {
 
   private static let transientTypes: [String] = [
     NSPasteboard.PasteboardType.modified.rawValue,
-    NSPasteboard.PasteboardType.fromMaccy.rawValue,
+    NSPasteboard.PasteboardType.fromFARClip.rawValue,
     NSPasteboard.PasteboardType.linkPresentationMetadata.rawValue,
     NSPasteboard.PasteboardType.customWebKitPasteboardData.rawValue,
     NSPasteboard.PasteboardType.source.rawValue,
@@ -201,7 +201,7 @@ class HistoryItem {
     return Int(modified)
   }
 
-  var fromMaccy: Bool { contentData([.fromMaccy]) != nil }
+  var fromFARClip: Bool { contentData([.fromFARClip]) != nil }
   var universalClipboard: Bool { contentData([.universalClipboard]) != nil }
 
   private var imageFileURL: URL? {

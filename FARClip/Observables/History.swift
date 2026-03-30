@@ -11,7 +11,7 @@ import SwiftData
 @Observable
 class History { // swiftlint:disable:this type_body_length
   static let shared = History()
-  let logger = Logger(label: "org.p0deje.Maccy")
+  let logger = Logger(label: "com.jason.FARClip")
 
   var items: [HistoryItemDecorator] = []
   var selectedItem: HistoryItemDecorator? {
@@ -158,7 +158,7 @@ class History { // swiftlint:disable:this type_body_length
       item.pin = existingHistoryItem.pin
       item.pinOrder = existingHistoryItem.pinOrder
       item.title = existingHistoryItem.title
-      if !item.fromMaccy {
+      if !item.fromFARClip {
         item.application = existingHistoryItem.application
       }
       logger.info("Removing duplicate item '\(item.title)'")

@@ -63,11 +63,11 @@ class Clipboard {
   }
 
   @MainActor
-  func copy(_ string: String, fromMaccy: Bool = false) {
+  func copy(_ string: String, fromFARClip: Bool = false) {
     pasteboard.clearContents()
     pasteboard.setString(string, forType: .string)
-    if fromMaccy {
-      pasteboard.setString("", forType: .fromMaccy)
+    if fromFARClip {
+      pasteboard.setString("", forType: .fromFARClip)
     }
     sync()
     checkForChangesInPasteboard()
@@ -101,7 +101,7 @@ class Clipboard {
     }
     pasteboard.writeObjects(fileURLItems)
 
-    pasteboard.setString("", forType: .fromMaccy)
+    pasteboard.setString("", forType: .fromFARClip)
     pasteboard.setString(item.application ?? "", forType: .source)
     sync()
 
