@@ -191,6 +191,13 @@ class AppState: Sendable {
             IgnoreSettingsPane()
           },
           Settings.Pane(
+            identifier: Settings.PaneIdentifier.actions,
+            title: NSLocalizedString("Title", tableName: "ActionsSettings", comment: ""),
+            toolbarIcon: NSImage.bolt!
+          ) {
+            ActionsSettingsPane()
+          },
+          Settings.Pane(
             identifier: Settings.PaneIdentifier.advanced,
             title: NSLocalizedString("Title", tableName: "AdvancedSettings", comment: ""),
             toolbarIcon: NSImage.gearshape2!
