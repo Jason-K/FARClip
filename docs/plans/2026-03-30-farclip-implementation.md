@@ -28,6 +28,29 @@
 
 ---
 
+## Session Notes (Batch 2)
+
+**Completed in this session:** Tasks 5, 6, 7 (commits `53ad38e`..`a8d9756`)
+
+**What was done:**
+- **Task 5:** Deleted `SoftwareUpdater.swift`, removed `import Sparkle` and `#if DEBUG` SPUUpdater block from `AppDelegate.swift`, removed `@State updater` and Check for Updates UI from `GeneralSettingsPane.swift`, cleaned all Sparkle entries from `project.pbxproj` (PBXBuildFile, PBXFileReference, PBXGroup, PBXSourcesBuildPhase, XCRemoteSwiftPackageReference, XCSwiftPackageProductDependency), removed Sparkle pin from `Package.resolved`. Verified zero remaining Sparkle references.
+- **Task 6:** Created `FARClip/Models/ClipboardAction.swift` with `ActionType` enum (`replacement`, `script`) and `ClipboardAction` struct (conforms to `Codable`, `Identifiable`, `Defaults.Serializable`). Added `clipboardActions` Defaults key to `Defaults.Keys+Names.swift`.
+- **Task 7:** Created `FARClip/Settings/ActionsSettingsPane.swift` (list + editor UI), `FARClip/Settings/ActionsSettingsPane/ActionEditorView.swift` (form fields for name, pattern, type, replacement/script, toggles), `FARClip/Settings/en.lproj/ActionsSettings.strings` (localization). Registered `.actions` pane identifier in `Settings.PaneIdentifier+Panes.swift`. Added Actions pane between Ignore and Advanced in `AppState.swift openPreferences()`. Added all 4 files to `project.pbxproj` with proper PBXBuildFile, PBXFileReference, PBXGroup, PBXSourcesBuildPhase, PBXResourcesBuildPhase, and PBXVariantGroup entries.
+
+**Key decisions made during implementation:**
+- `showCustomHelp` state was preserved in GeneralSettingsPane (it's used for the custom queue separator popover, unrelated to Sparkle)
+- Actions pane uses `NSImage.bolt!` as toolbar icon
+- `ClipboardAction` uses `Defaults.Serializable` conformance for automatic UserDefaults persistence
+- pbxproj IDs for new files: `AA000001..AA00000A` prefix
+
+**Known issues / notes for next session:**
+- SourceKit reports "No such module 'Defaults'" diagnostics — these are artifacts that will resolve when Xcode resolves SPM packages on first build
+- Task 8 (ActionsEngine) references `Notifier.notify(body:sound:)` — verify this API exists in the codebase
+- Task 8 references `process.waitUntilExitWithTimeout()` — this is a custom extension defined in the plan's code, not a system API
+- Task 9 requires opening in Xcode to verify build; new files are already registered in pbxproj but may need adjustment if build fails
+
+---
+
 ---
 
 ## Task 1: Fork FlowClip to FARClip directory
