@@ -1,9 +1,12 @@
 import AppKit
 import Defaults
+import os
 import Sauce
 
 class Clipboard {
   static let shared = Clipboard()
+
+  private let actionLog = Logger(subsystem: "com.jason.FARClip", category: "Clipboard")
 
   typealias OnNewCopyHook = (HistoryItem) -> Void
 
@@ -211,29 +214,40 @@ class Clipboard {
 
     // --- Actions Engine: evaluate PCRE actions ---
     let textContent = contents.first(where: { NSPasteboard.PasteboardType($0.type) == .string })
+    actionLog.info("Actions pipeline: contents count=\(contents.count), hasTextContent=\(textContent != nil)")
+
     if let textData = textContent?.value,
        let text = String(data: textData, encoding: .utf8),
        !text.isEmpty {
+      actionLog.info("Actions pipeline: text length=\(text.count), preview=\"\(text.prefix(100))\"")
+
       // Extract rich text for matching if available
       var richText: String? = nil
       if let htmlData = contents.first(where: { NSPasteboard.PasteboardType($0.type) == .html })?.value,
          let attrStr = NSAttributedString(html: htmlData, documentAttributes: nil),
          !attrStr.string.isEmpty {
         richText = attrStr.string
+        actionLog.info("Actions pipeline: rich text (HTML) length=\(attrStr.string.count)")
       } else if let rtfData = contents.first(where: { NSPasteboard.PasteboardType($0.type) == .rtf })?.value,
                 let attrStr = NSAttributedString(rtf: rtfData, documentAttributes: nil),
                 !attrStr.string.isEmpty {
         richText = attrStr.string
+        actionLog.info("Actions pipeline: rich text (RTF) length=\(attrStr.string.count)")
       }
 
       if let transformed = ActionsEngine.shared.evaluate(text: text, richText: richText) {
         // Action matched — replace clipboard content silently
+        actionLog.info("Actions pipeline: transformation applied, result length=\(transformed.count)")
         pasteboard.clearContents()
         pasteboard.setString(transformed, forType: .string)
         pasteboard.setString("", forType: .fromFARClip)
         changeCount = pasteboard.changeCount
         return // Don't add to history
+      } else {
+        actionLog.info("Actions pipeline: no action matched — proceeding to history")
       }
+    } else if textContent == nil {
+      actionLog.info("Actions pipeline: no string content in clipboard — skipping")
     }
     // --- End Actions Engine ---
 

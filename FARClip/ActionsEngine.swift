@@ -1,17 +1,27 @@
 import AppKit
 import Defaults
 import Foundation
+import os
 
 class ActionsEngine {
   static let shared = ActionsEngine()
 
   private let queue = DispatchQueue(label: "com.jason.FARClip.actions", qos: .userInitiated)
   private let scriptTimeout: TimeInterval = 5.0
+  private let log = Logger(subsystem: "com.jason.FARClip", category: "ActionsEngine")
 
   /// Evaluate all enabled actions against the given text.
   /// Returns the transformed text if a match was found, or nil if no action matched.
   func evaluate(text: String, richText: String?) -> String? {
-    let actions = Defaults[.clipboardActions].filter(\.enabled)
+    let allActions = Defaults[.clipboardActions]
+    let actions = allActions.filter(\.enabled)
+
+    log.info("Evaluate called: text length=\(text.count), hasRichText=\(richText != nil), totalActions=\(allActions.count), enabledActions=\(actions.count)")
+
+    guard !actions.isEmpty else {
+      log.info("No enabled actions — skipping")
+      return nil
+    }
 
     for action in actions {
       let matchText: String
@@ -21,30 +31,44 @@ class ActionsEngine {
         matchText = text
       }
 
-      guard !matchText.isEmpty else { continue }
+      guard !matchText.isEmpty else {
+        log.debug("Action '\(action.name)': matchText is empty — skipping")
+        continue
+      }
 
       do {
         let regex = try NSRegularExpression(pattern: action.pattern)
         let range = NSRange(matchText.startIndex..., in: matchText)
 
-        guard regex.firstMatch(in: matchText, range: range) != nil else {
+        guard let match = regex.firstMatch(in: matchText, range: range) else {
+          log.debug("Action '\(action.name)': no match for pattern against text (\(matchText.prefix(80)))")
           continue
         }
+
+        log.info("Action '\(action.name)': MATCHED at range \(match.range) — applying \(String(describing: action.type))")
 
         // Match found — apply transformation
         let result: String
         switch action.type {
         case .replacement:
-          guard let replacement = action.replacement else { continue }
+          guard let replacement = action.replacement else {
+            log.warning("Action '\(action.name)': replacement type but no replacement string — skipping")
+            continue
+          }
           result = regex.stringByReplacingMatches(
             in: matchText,
             options: [],
             range: range,
             withTemplate: replacement
           )
+          log.info("Action '\(action.name)': replacement result (\(result.prefix(80)))")
 
         case .script:
-          guard let scriptPath = action.scriptPath else { continue }
+          guard let scriptPath = action.scriptPath else {
+            log.warning("Action '\(action.name)': script type but no script path — skipping")
+            continue
+          }
+          log.info("Action '\(action.name)': running script at \(scriptPath), interpreter=\(action.interpreter ?? "shebang")")
           let scriptResult = runScript(
             at: scriptPath,
             interpreter: action.interpreter,
@@ -53,8 +77,9 @@ class ActionsEngine {
           switch scriptResult {
           case .success(let output):
             result = output
+            log.info("Action '\(action.name)': script succeeded, output length=\(output.count)")
           case .failure(let error):
-            NSLog("FARClip: Action '\(action.name)' script failed: \(error)")
+            log.error("Action '\(action.name)': script failed: \(error)")
             continue // Skip this action, try next
           }
         }
@@ -64,13 +89,15 @@ class ActionsEngine {
           Notifier.notify(body: "\(action.name) applied", sound: .knock)
         }
 
+        log.info("Action '\(action.name)': returning transformed result")
         return result
       } catch {
-        NSLog("FARClip: Action '\(action.name)' has invalid regex: \(error)")
+        log.error("Action '\(action.name)': invalid regex pattern '\(action.pattern)': \(error.localizedDescription)")
         continue
       }
     }
 
+    log.info("No actions matched")
     return nil
   }
 
@@ -94,8 +121,10 @@ class ActionsEngine {
       let parts = interpreter.split(separator: " ").map(String.init)
       process.executableURL = URL(fileURLWithPath: parts[0])
       process.arguments = Array(parts.dropFirst()) + [path]
+      log.debug("Script launch: executable=\(parts[0]), arguments=\(process.arguments ?? [])")
     } else {
       process.executableURL = URL(fileURLWithPath: path)
+      log.debug("Script launch: direct execution of \(path)")
     }
 
     process.standardInput = pipe
