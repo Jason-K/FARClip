@@ -85,7 +85,8 @@ class ActionsEngine {
         }
 
         // Notify if configured
-        if action.notify {
+        let mode = Defaults[.notificationMode]
+        if action.notify, mode != .none {
           Notifier.notify(body: "\(action.name) applied", sound: .knock)
         }
 
@@ -106,25 +107,44 @@ class ActionsEngine {
     case failure(String)
   }
 
+  /// Expand leading ~ in a path to the user's home directory.
+  private static func expandingTilde(_ path: String) -> String {
+    return NSString(string: path).expandingTildeInPath
+  }
+
   private func runScript(at path: String, interpreter: String?, input: String) -> ScriptResult {
+    let expandedPath = Self.expandingTilde(path)
     let fileManager = FileManager.default
-    guard fileManager.fileExists(atPath: path) else {
-      return .failure("Script not found: \(path)")
+    guard fileManager.fileExists(atPath: expandedPath) else {
+      return .failure("Script not found: \(expandedPath)")
     }
 
     let process = Process()
     let pipe = Pipe()
     let errorPipe = Pipe()
 
+    // GUI apps get a minimal PATH — inject common tool paths so scripts
+    // can find homebrew, uv, etc.
+    var environment = ProcessInfo.processInfo.environment
+    let extraPaths = [
+      "/opt/homebrew/bin",
+      "/usr/local/bin",
+      FileManager.default.homeDirectoryForCurrentUser
+        .appendingPathComponent(".local/bin").path
+    ]
+    let currentPath = environment["PATH"] ?? "/usr/bin:/bin:/usr/sbin:/sbin"
+    environment["PATH"] = (extraPaths + [currentPath]).joined(separator: ":")
+    process.environment = environment
+
     if let interpreter, !interpreter.isEmpty {
-      // Parse interpreter into command + arguments
-      let parts = interpreter.split(separator: " ").map(String.init)
+      // Parse interpreter into command + arguments, expanding ~ in each part
+      let parts = interpreter.split(separator: " ").map { Self.expandingTilde(String($0)) }
       process.executableURL = URL(fileURLWithPath: parts[0])
-      process.arguments = Array(parts.dropFirst()) + [path]
+      process.arguments = Array(parts.dropFirst()) + [expandedPath]
       log.debug("Script launch: executable=\(parts[0]), arguments=\(process.arguments ?? [])")
     } else {
-      process.executableURL = URL(fileURLWithPath: path)
-      log.debug("Script launch: direct execution of \(path)")
+      process.executableURL = URL(fileURLWithPath: expandedPath)
+      log.debug("Script launch: direct execution of \(expandedPath)")
     }
 
     process.standardInput = pipe

@@ -109,7 +109,9 @@ class Clipboard {
     sync()
 
     Task {
-      Notifier.notify(body: item.title, sound: .knock)
+      if Defaults[.notificationMode] == .all {
+        Notifier.notify(body: item.title, sound: .knock)
+      }
       checkForChangesInPasteboard()
     }
   }
@@ -236,13 +238,26 @@ class Clipboard {
       }
 
       if let transformed = ActionsEngine.shared.evaluate(text: text, richText: richText) {
-        // Action matched — replace clipboard content silently
+        // Action matched — replace clipboard with transformed result
         actionLog.info("Actions pipeline: transformation applied, result length=\(transformed.count)")
         pasteboard.clearContents()
         pasteboard.setString(transformed, forType: .string)
         pasteboard.setString("", forType: .fromFARClip)
         changeCount = pasteboard.changeCount
-        return // Don't add to history
+
+        // Add the transformed result to history
+        let transformedData = Data(transformed.utf8)
+        let transformedContents = [HistoryItemContent(type: NSPasteboard.PasteboardType.string.rawValue, value: transformedData)]
+        let historyItem = HistoryItem(contents: transformedContents)
+
+        if #unavailable(macOS 15.0) {
+          try? History.shared.insertIntoStorage(historyItem)
+        }
+
+        historyItem.application = sourceApp?.bundleIdentifier
+        historyItem.title = historyItem.generateTitle()
+        onNewCopyHooks.forEach({ $0(historyItem) })
+        return
       } else {
         actionLog.info("Actions pipeline: no action matched — proceeding to history")
       }

@@ -131,6 +131,25 @@ enum QueueSeparator: String, CaseIterable, Identifiable, CustomStringConvertible
   }
 }
 
+enum NotificationMode: String, CaseIterable, Identifiable, CustomStringConvertible, Defaults.Serializable {
+  case all
+  case none
+  case actionsOnly
+
+  var id: Self { self }
+
+  var description: String {
+    switch self {
+    case .all:
+      return NSLocalizedString("NotificationModeAll", tableName: "GeneralSettings", comment: "")
+    case .none:
+      return NSLocalizedString("NotificationModeNone", tableName: "GeneralSettings", comment: "")
+    case .actionsOnly:
+      return NSLocalizedString("NotificationModeActionsOnly", tableName: "GeneralSettings", comment: "")
+    }
+  }
+}
+
 struct StorageType {
   static let files = StorageType(types: [.fileURL])
   static let images = StorageType(types: [.png, .tiff])
@@ -200,5 +219,6 @@ extension Defaults.Keys {
   static let windowPosition = Key<NSPoint>("windowPosition", default: NSPoint(x: 0.5, y: 0.8))
   static let queueWindowPosition = Key<NSPoint>("queueWindowPosition", default: NSPoint(x: 0.5, y: 0.5))
   static let showApplicationIcons = Key<Bool>("showApplicationIcons", default: false)
+  static let notificationMode = Key<NotificationMode>("notificationMode", default: .actionsOnly)
   static let clipboardActions = Key<[ClipboardAction]>("clipboardActions", default: [])
 }

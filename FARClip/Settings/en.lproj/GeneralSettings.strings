@@ -25,6 +25,10 @@
 "Regex" = "Regular expressions";
 "Mixed" = "Mixed";
 "NotificationsAndSounds" = "Notifications and sounds 􀱁";
+"Notifications" = "Notifications:";
+"NotificationModeAll" = "All copies";
+"NotificationModeNone" = "None";
+"NotificationModeActionsOnly" = "Actions only";
 "QueuePasteSeparator" = "Queue paste separator:";
 "None" = "None";
 "Space" = "Space";

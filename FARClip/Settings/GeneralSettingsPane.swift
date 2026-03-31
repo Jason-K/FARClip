@@ -5,11 +5,8 @@ import LaunchAtLogin
 import Settings
 
 struct GeneralSettingsPane: View {
-  private let notificationsURL = URL(
-    string: "x-apple.systempreferences:com.apple.preference.notifications?id=\(Bundle.main.bundleIdentifier ?? "")"
-  )
-
   @Default(.searchMode) private var searchMode
+  @Default(.notificationMode) private var notificationMode
   @Default(.queueSeparator) private var queueSeparator
   @Default(.customQueueSeparator) private var customQueueSeparator
   @Default(.queueSeparatorPresets) private var queueSeparatorPresets
@@ -212,12 +209,16 @@ struct GeneralSettingsPane: View {
       }
 
 
-      Settings.Section(title: "") {
-        if let notificationsURL = notificationsURL {
-          Link(destination: notificationsURL, label: {
-            Text("NotificationsAndSounds", tableName: "GeneralSettings")
-          })
+      Settings.Section(
+        label: { Text("Notifications", tableName: "GeneralSettings") }
+      ) {
+        Picker("", selection: $notificationMode) {
+          ForEach(NotificationMode.allCases) { mode in
+            Text(mode.description)
+          }
         }
+        .labelsHidden()
+        .frame(width: 180, alignment: .leading)
       }
     }
     .onAppear(perform: preparePresetEditor)

@@ -168,8 +168,10 @@ class History { // swiftlint:disable:this type_body_length
         all.remove(at: removedItemIndex)
       }
     } else {
-      Task {
-        Notifier.notify(body: item.title, sound: .write)
+      if Defaults[.notificationMode] == .all {
+        Task {
+          Notifier.notify(body: item.title, sound: .write)
+        }
       }
     }
 
